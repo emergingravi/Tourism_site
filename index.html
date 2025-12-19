@@ -1,0 +1,494 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Visit Nepal | Explore the Himalayan Kingdom</title>
+    
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet">
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Roboto:wght@300;400;500&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Main CSS -->
+    <link rel="stylesheet" href="styles.css">
+    <link src="script.js">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-light bg-white shadow-sm fixed-top">
+        <div class="container">
+            <a class="navbar-brand fw-bold fs-3" href="index.html">
+                <span style="color: #003893;">Visit</span><span style="color: #DC143C;">Nepal</span>
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link active" href="index.html">Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="trekking.html">Trekking</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#attractions">Attractions</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#culture">Culture</a>
+                    </li>
+                    <li class="nav-item ms-lg-2">
+                        <a class="btn btn-nepal" href="booking.html">Book Your Trip</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Carousel -->
+    <section class="hero-carousel" id="home">
+        <div id="nepalCarousel" class="carousel slide carousel-fade" data-bs-ride="carousel" data-bs-interval="2500">
+            <!-- Indicators -->
+            <div class="carousel-indicators">
+                <button type="button" data-bs-target="#nepalCarousel" data-bs-slide-to="0" class="active" aria-current="true" aria-label="Slide 1"></button>
+                <button type="button" data-bs-target="#nepalCarousel" data-bs-slide-to="1" aria-label="Slide 2"></button>
+                <button type="button" data-bs-target="#nepalCarousel" data-bs-slide-to="2" aria-label="Slide 3"></button>
+                <button type="button" data-bs-target="#nepalCarousel" data-bs-slide-to="3" aria-label="Slide 4"></button>
+                <button type="button" data-bs-target="#nepalCarousel" data-bs-slide-to="4" aria-label="Slide 5"></button>
+                <button type="button" data-bs-target="#nepalCarousel" data-bs-slide-to="5" aria-label="Slide 6"></button>
+                <button type="button" data-bs-target="#nepalCarousel" data-bs-slide-to="6" aria-label="Slide 7"></button>
+            </div>
+            
+            <!-- Slides -->
+            <div class="carousel-inner">
+                <!-- Slide 1: Everest -->
+                <div class="carousel-item active">
+                    <img src="images/everest.jpg" class="d-block w-100" alt="Mount Everest">
+                    <div class="carousel-overlay">
+                        <div class="container">
+                            <div class="hero-content">
+                                <h1>Discover the Himalayan Kingdom</h1>
+                                <p>Experience breathtaking mountains, rich culture, and warm hospitality in Nepal - the land of Everest and Buddha.</p>
+                                <div class="d-flex flex-wrap gap-3">
+                                    <a href="booking.html" class="btn btn-nepal">Book Your Trip</a>
+                                    <a href="#packages" class="btn btn-nepal-outline">Explore Packages</a>
+                                </div>
+                                <div class="quote-text quote-animate">
+                                    "The mountains are calling and I must go." 
+                                    <div class="quote-author">- John Muir</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Slide 2: Annapurna -->
+                <div class="carousel-item">
+                    <img src="images/annapurna.jpg" class="d-block w-100" alt="Annapurna">
+                    <div class="carousel-overlay">
+                        <div class="container">
+                            <div class="hero-content">
+                                <h1>Annapurna Sanctuary</h1>
+                                <p>Trek through the world's most beautiful mountain ranges and experience nature at its finest.</p>
+                                <div class="d-flex flex-wrap gap-3">
+                                    <a href="booking.html" class="btn btn-nepal">Book Your Trip</a>
+                                    <a href="#packages" class="btn btn-nepal-outline">Explore Packages</a>
+                                </div>
+                                <div class="quote-text quote-animate">
+                                    "In every walk with nature one receives far more than he seeks."
+                                    <div class="quote-author">- John Muir</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Slide 3: Pokhara -->
+                <div class="carousel-item">
+                    <img src="images/pokhara.jpg" class="d-block w-100" alt="Pokhara">
+                    <div class="carousel-overlay">
+                        <div class="container">
+                            <div class="hero-content">
+                                <h1>Serene Lakes of Pokhara</h1>
+                                <p>Find tranquility beside pristine lakes with panoramic views of the Annapurna mountain range.</p>
+                                <div class="d-flex flex-wrap gap-3">
+                                    <a href="booking.html" class="btn btn-nepal">Book Your Trip</a>
+                                    <a href="#packages" class="btn btn-nepal-outline">Explore Packages</a>
+                                </div>
+                                <div class="quote-text quote-animate">
+                                    "The world is a book and those who do not travel read only one page."
+                                    <div class="quote-author">- Saint Augustine</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Slide 4: Kathmandu -->
+                <div class="carousel-item">
+                    <img src="images/temples.jpg" class="d-block w-100" alt="Kathmandu">
+                    <div class="carousel-overlay">
+                        <div class="container">
+                            <div class="hero-content">
+                                <h1>Ancient Temples of Kathmandu</h1>
+                                <p>Explore centuries-old temples, palaces, and UNESCO World Heritage Sites in the cultural heart of Nepal.</p>
+                                <div class="d-flex flex-wrap gap-3">
+                                    <a href="booking.html" class="btn btn-nepal">Book Your Trip</a>
+                                    <a href="#packages" class="btn btn-nepal-outline">Explore Packages</a>
+                                </div>
+                                <div class="quote-text quote-animate">
+                                    "Travel is the only thing you buy that makes you richer."
+                                    <div class="quote-author">- Anonymous</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Slide 5: Chitwan -->
+                <div class="carousel-item">
+                    <img src="images/chitwan.jpg" class="d-block w-100" alt="Chitwan National Park">
+                    <div class="carousel-overlay">
+                        <div class="container">
+                            <div class="hero-content">
+                                <h1>Wildlife Adventures</h1>
+                                <p>Experience thrilling jungle safaris and spot rare wildlife in Nepal's premier national parks.</p>
+                                <div class="d-flex flex-wrap gap-3">
+                                    <a href="booking.html" class="btn btn-nepal">Book Your Trip</a>
+                                    <a href="#packages" class="btn btn-nepal-outline">Explore Packages</a>
+                                </div>
+                                <div class="quote-text quote-animate">
+                                    "Life is either a daring adventure or nothing at all."
+                                    <div class="quote-author">- Helen Keller</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Slide 6: Lumbini -->
+                <div class="carousel-item">
+                    <img src="images/lumbini.jpg" class="d-block w-100" alt="Lumbini">
+                    <div class="carousel-overlay">
+                        <div class="container">
+                            <div class="hero-content">
+                                <h1>Lumbini - Birthplace of Buddha</h1>
+                                <p>Visit the sacred pilgrimage site where Prince Siddhartha Gautama was born.</p>
+                                <div class="d-flex flex-wrap gap-3">
+                                    <a href="booking.html" class="btn btn-nepal">Book Your Trip</a>
+                                    <a href="#packages" class="btn btn-nepal-outline">Explore Packages</a>
+                                </div>
+                                <div class="quote-text quote-animate">
+                                    "Peace comes from within. Do not seek it without."
+                                    <div class="quote-author">- Buddha</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Slide 7: Culture -->
+                <div class="carousel-item">
+                    <img src="images/culture.jpg" class="d-block w-100" alt="Nepali Culture">
+                    <div class="carousel-overlay">
+                        <div class="container">
+                            <div class="hero-content">
+                                <h1>Rich Culture & Vibrant Festivals</h1>
+                                <p>Immerse yourself in ancient traditions, colorful festivals, and warm Nepali hospitality.</p>
+                                <div class="d-flex flex-wrap gap-3">
+                                    <a href="booking.html" class="btn btn-nepal">Book Your Trip</a>
+                                    <a href="#packages" class="btn btn-nepal-outline">Explore Packages</a>
+                                </div>
+                                <div class="quote-text quote-animate">
+                                    "Nepal is not just a destination, it's an experience that stays with you forever."
+                                    <div class="quote-author">- Nepali Proverb</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Controls -->
+            <button class="carousel-control-prev" type="button" data-bs-target="#nepalCarousel" data-bs-slide="prev">
+                <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+                <span class="visually-hidden">Previous</span>
+            </button>
+            <button class="carousel-control-next" type="button" data-bs-target="#nepalCarousel" data-bs-slide="next">
+                <span class="carousel-control-next-icon" aria-hidden="true"></span>
+                <span class="visually-hidden">Next</span>
+            </button>
+        </div>
+    </section>
+
+    <!-- Nepal Highlights Bar -->
+    <div class="nepal-highlights">
+        <div class="container">
+            <div class="row text-center">
+                <div class="col-md-3 col-6">
+                    <div class="highlight-item">
+                        <i class="fas fa-mountain"></i>
+                        <div>8 of World's 10 Highest Peaks</div>
+                    </div>
+                </div>
+                <div class="col-md-3 col-6">
+                    <div class="highlight-item">
+                        <i class="fas fa-university"></i>
+                        <div>UNESCO World Heritage Sites</div>
+                    </div>
+                </div>
+                <div class="col-md-3 col-6">
+                    <div class="highlight-item">
+                        <i class="fas fa-paw"></i>
+                        <div>Rich Wildlife & National Parks</div>
+                    </div>
+                </div>
+                <div class="col-md-3 col-6">
+                    <div class="highlight-item">
+                        <i class="fas fa-smile"></i>
+                        <div>Warm & Welcoming People</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Featured Packages -->
+    <section class="py-5" id="packages">
+        <div class="container">
+            <div class="section-title">
+                <h2>Featured Nepal Experiences</h2>
+                <p class="mt-3">Discover the best of Nepal with our handpicked experiences</p>
+            </div>
+            
+            <div class="row" id="featuredPackages">
+                <!-- Featured packages will load here via JavaScript -->
+            </div>
+            
+            <div class="text-center mt-5">
+                <a href="trekking.html" class="btn btn-nepal-outline" style="color: #003893; border-color: #003893;">View All Trekking Packages</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Top Attractions -->
+    <section class="py-5 my-5" id="attractions">
+        <div class="container">
+            <div class="section-title">
+                <h2>Top Attractions in Nepal</h2>
+                <p class="mt-3">Discover Nepal's most breathtaking destinations</p>
+            </div>
+            
+            <div class="row">
+                <div class="col-lg-4 col-md-6">
+                    <a href="attractions/pokhara.html" class="text-decoration-none">
+                        <div class="attraction-card">
+                            <img src="images/pokhara.jpg" alt="Pokhara">
+                            <div class="attraction-overlay">
+                                <h4>Pokhara & Phewa Lake</h4>
+                                <p>Stunning lakeside city with panoramic Himalayan views</p>
+                            </div>
+                        </div>
+                    </a>
+                </div>
+                
+                <div class="col-lg-4 col-md-6">
+                    <a href="attractions/annapurna.html" class="text-decoration-none">
+                        <div class="attraction-card">
+                            <img src="images/annapurna.jpg" alt="Annapurna">
+                            <div class="attraction-overlay">
+                                <h4>Annapurna Circuit</h4>
+                                <p>World-class trekking through diverse landscapes</p>
+                            </div>
+                        </div>
+                    </a>
+                </div>
+                
+                <div class="col-lg-4 col-md-6">
+                    <a href="attractions/everest.html" class="text-decoration-none">
+                        <div class="attraction-card">
+                            <img src="images/everest.jpg" alt="Everest">
+                            <div class="attraction-overlay">
+                                <h4>Everest Base Camp</h4>
+                                <p>Trek to the foot of the world's highest mountain</p>
+                            </div>
+                        </div>
+                    </a>
+                </div>
+                
+                <div class="col-lg-4 col-md-6">
+                    <a href="attractions/chitwan.html" class="text-decoration-none">
+                        <div class="attraction-card">
+                            <img src="images/chitwan.jpg" alt="Chitwan">
+                            <div class="attraction-overlay">
+                                <h4>Chitwan National Park</h4>
+                                <p>Wildlife safari and jungle adventures</p>
+                            </div>
+                        </div>
+                    </a>
+                </div>
+                
+                <div class="col-lg-4 col-md-6">
+                <a href="attractions/bhaktapur.html" class="text-decoration-none">
+                    <div class="attraction-card">
+                        <img src="images/bhaktapur_durbarsquare.jpg" alt="Bhaktapur">
+                        <div class="attraction-overlay">
+                            <h4>Bhaktapur Durbar Square</h4>
+                            <p>Medieval city with exquisite architecture</p>
+                        </div>
+                    </div>
+                </a>
+                </div>
+                
+                <div class="col-lg-4 col-md-6">
+                <a href="attractions/boudhnath.html" class="text-decoration-none">
+                    <div class="attraction-card">
+                        <img src="images/boudhanath.jpg" alt="Boudhanath">
+                        <div class="attraction-overlay">
+                            <h4>Boudhanath Stupa</h4>
+                            <p>One of the largest Buddhist stupas in the world</p>
+                        </div>
+                    </div>
+                </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Cultural Highlights -->
+    <section class="cultural-section py-5" id="culture">
+        <div class="container">
+            <div class="section-title text-center">
+                <h2>Nepali Culture & Heritage</h2>
+                <p class="mt-3">Experience the rich cultural tapestry of Nepal</p>
+            </div>
+            
+            <div class="row mt-5">
+                <div class="col-lg-3 col-md-6 mb-4">
+                    <a href="culture/festivals.html" class="text-decoration-none">
+                        <div class="cultural-item">
+                            <img src="images/culture.jpg" alt="Festivals">
+                            <h4>Vibrant Festivals</h4>
+                            <p>Experience Dashain, Tihar, Holi and other colorful celebrations</p>
+                        </div>
+                    </a>
+                </div>
+                
+                <div class="col-lg-3 col-md-6 mb-4">
+                    <a href="culture/cuisine.html" class="text-decoration-none">
+                        <div class="cultural-item">
+                            <img src="images/cuisine.jpg" alt="Cuisine">
+                            <h4>Unique Cuisine</h4>
+                            <p>Traditional dishes like Dal Bhat, Momo, and Newari delicacies</p>
+                        </div>
+                    </a>
+                </div>
+                
+                <div class="col-lg-3 col-md-6 mb-4">
+                    <a href="culture/architecture.html" class="text-decoration-none">
+                        <div class="cultural-item">
+                            <img src="images/architecture.jpg" alt="Architecture">
+                            <h4>Ancient Architecture</h4>
+                            <p>Exquisite pagodas, palaces, and UNESCO heritage sites</p>
+                        </div>
+                    </a>
+                </div>
+                
+                <div class="col-lg-3 col-md-6 mb-4">
+                    <a href="culture/handicrafts.html" class="text-decoration-none">
+                        <div class="cultural-item">
+                            <img src="images/handicrafts.jpg" alt="Handicrafts">
+                            <h4>Traditional Handicrafts</h4>
+                            <p>Thangka paintings, metalwork, wood carving, and pottery</p>
+                        </div>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="cta-section">
+        <div class="container">
+            <h2>Ready for Your Nepal Adventure?</h2>
+            <p>Book your dream trip to the Himalayan kingdom today and create memories that will last a lifetime. Our Nepal experts are ready to help you plan the perfect getaway.</p>
+            <div class="d-flex flex-wrap justify-content-center gap-3">
+                <a href="booking.html" class="btn btn-nepal btn-lg">Book Your Trip</a>
+                <a href="trekking.html" class="btn btn-nepal-outline btn-lg">View All Treks</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer id="contact">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-4 col-md-6 mb-4">
+                    <h3 class="footer-heading">Visit<span style="color: #DC143C;">Nepal</span></h3>
+                    <p>Your trusted partner for unforgettable Nepal travel experiences. We specialize in creating customized tours that showcase the best of Himalayan beauty and culture.</p>
+                    <div class="social-icons mt-4">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-youtube"></i></a>
+                        <a href="#"><i class="fab fa-tripadvisor"></i></a>
+                    </div>
+                </div>
+                
+                <div class="col-lg-2 col-md-6 mb-4">
+                    <h4 class="footer-heading">Quick Links</h4>
+                    <ul class="list-unstyled footer-links">
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="trekking.html">Trekking</a></li>
+                        <li><a href="#attractions">Attractions</a></li>
+                        <li><a href="#culture">Culture</a></li>
+                        <li><a href="booking.html">Booking</a></li>
+                    </ul>
+                </div>
+                
+                <div class="col-lg-3 col-md-6 mb-4">
+                    <h4 class="footer-heading">Contact Info</h4>
+                    <ul class="list-unstyled footer-links">
+                        <li><i class="fas fa-map-marker-alt me-2"></i> Thamel, Kathmandu, Nepal</li>
+                        <li><i class="fas fa-phone me-2"></i> +977 1 1234567</li>
+                        <li><i class="fas fa-envelope me-2"></i> info@visitnepal.com</li>
+                        <li><i class="fab fa-whatsapp me-2"></i> +977 9801234567</li>
+                    </ul>
+                </div>
+                
+                <div class="col-lg-3 col-md-6 mb-4">
+                    <h4 class="footer-heading">Nepal Travel Tips</h4>
+                    <p>Subscribe to get seasonal travel advice, festival dates, and special offers for Nepal trips.</p>
+                    <div class="input-group mb-3">
+                        <input type="email" class="form-control" placeholder="Your email address" aria-label="Email" aria-describedby="subscribe-btn">
+                        <button class="btn btn-nepal" type="button" id="subscribe-btn">Subscribe</button>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="copyright">
+                <p>&copy; 2023 Visit Nepal. All rights reserved. | <a href="#" class="text-white">Privacy Policy</a> | <a href="#" class="text-white">Terms of Service</a></p>
+                <p class="mt-2"><i class="fas fa-heart text-danger"></i> Made with love for Nepal tourism</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Sticky Book Now Button (Mobile) -->
+    <a href="booking.html" class="sticky-book-btn">
+        <i class="fas fa-calendar-check me-2"></i> Book Now
+    </a>
+
+    <!-- Bootstrap JS Bundle with Popper -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <!-- Main JavaScript -->
+    <script src="script.js"></script>
+</body>
+</html>

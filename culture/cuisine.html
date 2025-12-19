@@ -1,0 +1,561 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nepali Cuisine | Traditional Food & Dishes</title>
+    
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet">
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Roboto:wght@300;400;500&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Main CSS -->
+    <link rel="stylesheet" href="../styles.css">
+    
+    <!-- Culture CSS -->
+    <link rel="stylesheet" href="culture.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-light bg-white shadow-sm fixed-top">
+        <div class="container">
+            <a class="navbar-brand fw-bold fs-3" href="../index.html">
+                <span style="color: #003893;">Visit</span><span style="color: #DC143C;">Nepal</span>
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="../index.html">Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="../trekking.html">Trekking</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="../index.html#attractions">Attractions</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link active" href="../index.html#culture">Culture</a>
+                    </li>
+                    <li class="nav-item ms-lg-2">
+                        <a class="btn btn-nepal" href="../booking.html">Book Your Trip</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Cuisine Hero -->
+    <section class="culture-hero cuisine-hero">
+        <div class="container">
+            <div class="culture-hero-content">
+                <h1>Nepali Cuisine</h1>
+                <p>Discover the flavors of Nepal - from traditional Dal Bhat to delicious momos and Newari delicacies</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Cuisine Details -->
+    <section class="py-5">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-8">
+                    <div class="culture-content">
+                        <h2>Flavors of Nepal</h2>
+                        <p>Nepali cuisine is as diverse as its geography and ethnic groups. Influenced by Tibetan, Indian, and indigenous culinary traditions, Nepali food offers a unique blend of flavors, spices, and cooking techniques. Most dishes are hearty and designed to fuel the body in the Himalayan climate.</p>
+                        
+                        <h3 class="mt-5">Staple Foods of Nepal</h3>
+                        
+                        <div class="row mt-4">
+                            <div class="col-md-6 mb-4">
+                                <div class="food-card">
+                                    <img src="../images/dalbhat.jpg" alt="Dal Bhat">
+                                    <h4>Dal Bhat</h4>
+                                    <p>The national dish of Nepal - lentil soup (dal) served with rice (bhat), vegetable curry, pickles, and sometimes meat.</p>
+                                    <span class="food-tag">National Dish</span>
+                                </div>
+                            </div>
+                            
+                            <div class="col-md-6 mb-4">
+                                <div class="food-card">
+                                    <img src="../images/momos.jpg" alt="Momo">
+                                    <h4>Momo</h4>
+                                    <p>Nepali dumplings filled with minced meat or vegetables, steamed or fried, served with spicy tomato chutney.</p>
+                                    <span class="food-tag">Street Food</span>
+                                </div>
+                            </div>
+                            
+                            <div class="col-md-6 mb-4">
+                                <div class="food-card">
+                                    <img src="../images/thupka.jpg" alt="Thukpa">
+                                    <h4>Thukpa</h4>
+                                    <p>Hearty noodle soup with vegetables and meat, originating from Tibetan communities in the Himalayan region.</p>
+                                    <span class="food-tag">Mountain Food</span>
+                                </div>
+                            </div>
+                            
+                            <div class="col-md-6 mb-4">
+                                <div class="food-card">
+                                    <img src="../images/selroti.jpg" alt="Sel Roti">
+                                    <h4>Sel Roti</h4>
+                                    <p>Traditional homemade ring-shaped rice doughnut, especially prepared during Dashain and Tihar festivals.</p>
+                                    <span class="food-tag">Festival Food</span>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <h3 class="mt-5">Regional Specialties</h3>
+                        
+                        <div class="accordion mt-4" id="regionalCuisine">
+                            <div class="accordion-item">
+                                <h2 class="accordion-header" id="headingOne">
+                                    <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#collapseOne" aria-expanded="true" aria-controls="collapseOne">
+                                        Newari Cuisine (Kathmandu Valley)
+                                    </button>
+                                </h2>
+                                <div id="collapseOne" class="accordion-collapse collapse show" aria-labelledby="headingOne" data-bs-parent="#regionalCuisine">
+                                    <div class="accordion-body">
+                                        <p>The Newars of Kathmandu Valley have a rich culinary tradition with unique dishes often served during festivals and special occasions:</p>
+                                        <ul>
+                                            <li><strong>Choila:</strong> Spicy grilled buffalo meat</li>
+                                            <li><strong>Bara:</strong> Savory lentil pancake</li>
+                                            <li><strong>Yomari:</strong> Steamed rice flour dumplings with sweet fillings</li>
+                                            <li><strong>Chatamari:</strong> "Nepali pizza" - rice crepe with toppings</li>
+                                            <li><strong>Samay Baji:</strong> Traditional Newari platter with beaten rice, boiled eggs, black soybeans, and meat</li>
+                                        </ul>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="accordion-item">
+                                <h2 class="accordion-header" id="headingTwo">
+                                    <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseTwo" aria-expanded="false" aria-controls="collapseTwo">
+                                        Himalayan Cuisine (Mountain Regions)
+                                    </button>
+                                </h2>
+                                <div id="collapseTwo" class="accordion-collapse collapse" aria-labelledby="headingTwo" data-bs-parent="#regionalCuisine">
+                                    <div class="accordion-body">
+                                        <p>High-altitude cuisine designed to provide energy and warmth in cold mountain climates:</p>
+                                        <ul>
+                                            <li><strong>Tsampa:</strong> Roasted barley flour mixed with butter tea</li>
+                                            <li><strong>Thenthuk:</strong> Hand-pulled noodle soup</li>
+                                            <li><strong>Shyakpa:</strong> Tibetan-style stew with meat and vegetables</li>
+                                            <li><strong>Butter Tea:</strong> Salted tea with butter, traditional in Sherpa communities</li>
+                                            <li><strong>Yak Cheese:</strong> Hard cheese made from yak milk</li>
+                                        </ul>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="accordion-item">
+                                <h2 class="accordion-header" id="headingThree">
+                                    <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseThree" aria-expanded="false" aria-controls="collapseThree">
+                                        Terai Cuisine (Southern Plains)
+                                    </button>
+                                </h2>
+                                <div id="collapseThree" class="accordion-collapse collapse" aria-labelledby="headingThree" data-bs-parent="#regionalCuisine">
+                                    <div class="accordion-body">
+                                        <p>Influenced by North Indian cuisine with more use of spices and dairy products:</p>
+                                        <ul>
+                                            <li><strong>Anarsa:</strong> Sweet rice flour cookies</li>
+                                            <li><strong>Mithai:</strong> Various Indian-style sweets</li>
+                                            <li><strong>Paratha:</strong> Flaky layered bread</li>
+                                            <li><strong>Lassi:</strong> Yogurt-based drink, sweet or salty</li>
+                                            <li><strong>Vegetable Curries:</strong> More varied vegetable dishes than in mountain regions</li>
+                                        </ul>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <h3 class="mt-5">Festival Foods</h3>
+                        <p>Special foods prepared during Nepali festivals reflect cultural and religious significance:</p>
+                        
+                        <div class="row mt-4">
+                            <div class="col-md-4 mb-4">
+                                <div class="card border-0 shadow-sm h-100">
+                                    <div class="card-body">
+                                        <h5 class="card-title">Dashain Foods</h5>
+                                        <p class="card-text">Meat dishes (especially goat), sel roti, fried breads, and sweets are prepared during Nepal's biggest festival.</p>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-4 mb-4">
+                                <div class="card border-0 shadow-sm h-100">
+                                    <div class="card-body">
+                                        <h5 class="card-title">Tihar Sweets</h5>
+                                        <p class="card-text">During Tihar, families prepare various sweets like laddu, barfi, and sel roti to offer to gods and guests.</p>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-4 mb-4">
+                                <div class="card border-0 shadow-sm h-100">
+                                    <div class="card-body">
+                                        <h5 class="card-title">Yomari Punhi</h5>
+                                        <p class="card-text">Newari festival where yomari (rice flour dumplings with sweet fillings) are prepared and shared.</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <h3 class="mt-5">Beverages of Nepal</h3>
+                        
+                        <div class="row mt-4">
+                            <div class="col-md-6 mb-4">
+                                <div class="beverage-item">
+                                    <h5>Chiya (Nepali Tea)</h5>
+                                    <p>Milky tea brewed with spices like cardamom, ginger, and cloves. Served sweetened throughout Nepal.</p>
+                                </div>
+                            </div>
+                            <div class="col-md-6 mb-4">
+                                <div class="beverage-item">
+                                    <h5>Tongba (Millet Beer)</h5>
+                                    <p>Traditional fermented millet beverage from the Limbu community, served hot in wooden containers.</p>
+                                </div>
+                            </div>
+                            <div class="col-md-6 mb-4">
+                                <div class="beverage-item">
+                                    <h5>Raksi (Rice Wine)</h5>
+                                    <p>Clear distilled alcoholic beverage made from rice or millet, similar to Japanese sake but stronger.</p>
+                                </div>
+                            </div>
+                            <div class="col-md-6 mb-4">
+                                <div class="beverage-item">
+                                    <h5>Lassi</h5>
+                                    <p>Yogurt-based drink, popular in Terai region. Can be sweet (with sugar and fruit) or salty (with spices).</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-lg-4">
+                    <div class="culture-sidebar">
+                        <div class="card border-0 shadow-sm mb-4">
+                            <div class="card-body">
+                                <h5 class="card-title">Must-Try Nepali Dishes</h5>
+                                <ul class="list-unstyled">
+                                    <li class="mb-2"><i class="fas fa-utensils text-primary me-2"></i><strong>Dal Bhat Tarkari:</strong> Complete meal with rice, lentils, vegetables</li>
+                                    <li class="mb-2"><i class="fas fa-utensils text-primary me-2"></i><strong>Momo:</strong> Steamed or fried dumplings</li>
+                                    <li class="mb-2"><i class="fas fa-utensils text-primary me-2"></i><strong>Thukpa:</strong> Hearty noodle soup</li>
+                                    <li class="mb-2"><i class="fas fa-utensils text-primary me-2"></i><strong>Sel Roti:</strong> Rice doughnut</li>
+                                    <li class="mb-2"><i class="fas fa-utensils text-primary me-2"></i><strong>Choila:</strong> Spicy grilled buffalo meat</li>
+                                    <li class="mb-2"><i class="fas fa-utensils text-primary me-2"></i><strong>Yomari:</strong> Sweet rice dumplings</li>
+                                    <li class="mb-2"><i class="fas fa-utensils text-primary me-2"></i><strong>Gundruk:</strong> Fermented leafy greens</li>
+                                    <li class="mb-2"><i class="fas fa-utensils text-primary me-2"></i><strong>Sukuti:</strong> Dried meat jerky</li>
+                                </ul>
+                            </div>
+                        </div>
+                        
+                        <div class="card border-0 shadow-sm mb-4">
+                            <div class="card-body">
+                                <h5 class="card-title">Food Etiquette in Nepal</h5>
+                                <ul class="tips-list">
+                                    <li><i class="fas fa-check-circle text-success me-2"></i>Eat with your right hand (left hand is considered unclean)</li>
+                                    <li><i class="fas fa-check-circle text-success me-2"></i>Wait for the host to invite you to start eating</li>
+                                    <li><i class="fas fa-check-circle text-success me-2"></i>Don't touch food with your left hand</li>
+                                    <li><i class="fas fa-check-circle text-success me-2"></i>Try a bit of everything offered</li>
+                                    <li><i class="fas fa-check-circle text-success me-2"></i>Leave a little food on your plate to show you're full</li>
+                                    <li><i class="fas fa-check-circle text-success me-2"></i>Wash hands before and after eating (water is usually provided)</li>
+                                </ul>
+                            </div>
+                        </div>
+                        
+                        <div class="card border-0 shadow-sm">
+                            <div class="card-body">
+                                <h5 class="card-title">Food Tours & Cooking Classes</h5>
+                                <p class="card-text">Experience Nepali cuisine with our food tours and cooking classes.</p>
+                                <div class="d-grid gap-2">
+                                    <a href="../booking.html?tour=food" class="btn btn-nepal">
+                                        <i class="fas fa-utensils me-2"></i>Book Food Experience
+                                    </a>
+                                    <a href="../index.html#culture" class="btn btn-outline-nepal">
+                                        <i class="fas fa-arrow-left me-2"></i>More Culture
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Photo Gallery -->
+    <section class="py-5 bg-light">
+        <div class="container">
+            <div class="section-title text-center">
+                <h2>Food Photography</h2>
+                <p class="mt-3">A visual feast of Nepali cuisine</p>
+            </div>
+            
+            <div class="row gallery-grid">
+                <div class="col-lg-3 col-md-4 col-sm-6 mb-4">
+                    <a href="#" class="gallery-item" data-bs-toggle="modal" data-bs-target="#galleryModal" data-image="../images/dalbhat.jpg" data-caption="Dal Bhat - The National Dish of Nepal">
+                        <img src="../images/dalbhat.jpg" alt="Dal Bhat" class="img-fluid rounded">
+                        <div class="gallery-overlay">
+                            <i class="fas fa-search-plus"></i>
+                        </div>
+                    </a>
+                </div>
+                
+                <div class="col-lg-3 col-md-4 col-sm-6 mb-4">
+                    <a href="#" class="gallery-item" data-bs-toggle="modal" data-bs-target="#galleryModal" data-image="../images/momos.jpg" data-caption="Momo - Nepal's Favorite Dumplings">
+                        <img src="../images/momos.jpg" alt="Momo" class="img-fluid rounded">
+                        <div class="gallery-overlay">
+                            <i class="fas fa-search-plus"></i>
+                        </div>
+                    </a>
+                </div>
+                
+                <div class="col-lg-3 col-md-4 col-sm-6 mb-4">
+                    <a href="#" class="gallery-item" data-bs-toggle="modal" data-bs-target="#galleryModal" data-image="../images/thupka.jpg" data-caption="Thukpa - Hearty Himalayan Noodle Soup">
+                        <img src="../images/thupka.jpg" alt="Thukpa" class="img-fluid rounded">
+                        <div class="gallery-overlay">
+                            <i class="fas fa-search-plus"></i>
+                        </div>
+                    </a>
+                </div>
+                
+                <div class="col-lg-3 col-md-4 col-sm-6 mb-4">
+                    <a href="#" class="gallery-item" data-bs-toggle="modal" data-bs-target="#galleryModal" data-image="../images/selroti.jpg" data-caption="Sel Roti - Traditional Festival Doughnut">
+                        <img src="../images/selroti.jpg" alt="Sel Roti" class="img-fluid rounded">
+                        <div class="gallery-overlay">
+                            <i class="fas fa-search-plus"></i>
+                        </div>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Food Experiences -->
+    <section class="py-5">
+        <div class="container">
+            <div class="section-title">
+                <h2>Food & Culinary Experiences</h2>
+                <p class="mt-3">Taste Nepal through these unique food experiences</p>
+            </div>
+            
+            <div class="row">
+                <div class="col-lg-4 col-md-6 mb-4">
+                    <div class="tour-card">
+                        <img src="../images/cookingclass.jpg" alt="cooking class">
+                        <div class="card-body">
+                            <h4>Nepali Cooking Class</h4>
+                            <div class="location">Kathmandu</div>
+                            <div class="rating">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star-half-alt"></i>
+                                <span class="ms-2">4.8 (156 reviews)</span>
+                            </div>
+                            <p class="mt-2">Learn to cook traditional Nepali dishes including momos, dal bhat, and sel roti in a local home.</p>
+                            <div class="d-flex justify-content-between align-items-center mt-3">
+                                <div class="price">$45 <span class="text-muted fs-6">/person</span></div>
+                                <div>Half Day</div>
+                            </div>
+                            <a href="../booking.html?package=cooking-class" class="btn btn-nepal w-100 mt-3">Book Now</a>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-lg-4 col-md-6 mb-4">
+                    <div class="tour-card">
+                        <img src="../images/streetfood.jpg" alt="Street Food Tour">
+                        <div class="card-body">
+                            <h4>Kathmandu Street Food Tour</h4>
+                            <div class="location">Kathmandu Valley</div>
+                            <div class="rating">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <span class="ms-2">4.9 (203 reviews)</span>
+                            </div>
+                            <p class="mt-2">Evening tour of Kathmandu's best street food stalls with a local food expert.</p>
+                            <div class="d-flex justify-content-between align-items-center mt-3">
+                                <div class="price">$35 <span class="text-muted fs-6">/person</span></div>
+                                <div>3 Hours</div>
+                            </div>
+                            <a href="../booking.html?package=street-food" class="btn btn-nepal w-100 mt-3">Book Now</a>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-lg-4 col-md-6 mb-4">
+                    <div class="tour-card">
+                        <img src="../images/newarifeast.jpg" alt="Newari Feast">
+                        <div class="card-body">
+                            <h4>Traditional Newari Feast</h4>
+                            <div class="location">Patan, Kathmandu</div>
+                            <div class="rating">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="far fa-star"></i>
+                                <span class="ms-2">4.2 (87 reviews)</span>
+                            </div>
+                            <p class="mt-2">Authentic Newari dinner in a traditional courtyard with cultural performances.</p>
+                            <div class="d-flex justify-content-between align-items-center mt-3">
+                                <div class="price">$65 <span class="text-muted fs-6">/person</span></div>
+                                <div>Evening</div>
+                            </div>
+                            <a href="../booking.html?package=newari-feast" class="btn btn-nepal w-100 mt-3">Book Now</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Gallery Modal -->
+    <div class="modal fade" id="galleryModal" tabindex="-1" aria-labelledby="galleryModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="galleryModalLabel">Nepali Cuisine Gallery</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body text-center">
+                    <img id="modalImage" src="" class="img-fluid rounded" alt="">
+                    <p id="modalCaption" class="mt-3"></p>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer id="contact">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-4 col-md-6 mb-4">
+                    <h3 class="footer-heading">Visit<span style="color: #DC143C;">Nepal</span></h3>
+                    <p>Your trusted partner for unforgettable Nepal travel experiences. We specialize in creating customized tours that showcase the best of Himalayan beauty and culture.</p>
+                    <div class="social-icons mt-4">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-youtube"></i></a>
+                        <a href="#"><i class="fab fa-tripadvisor"></i></a>
+                    </div>
+                </div>
+                
+                <div class="col-lg-2 col-md-6 mb-4">
+                    <h4 class="footer-heading">Quick Links</h4>
+                    <ul class="list-unstyled footer-links">
+                        <li><a href="../index.html">Home</a></li>
+                        <li><a href="../trekking.html">Trekking</a></li>
+                        <li><a href="../index.html#attractions">Attractions</a></li>
+                        <li><a href="../index.html#culture">Culture</a></li>
+                        <li><a href="../booking.html">Booking</a></li>
+                    </ul>
+                </div>
+                
+                <div class="col-lg-3 col-md-6 mb-4">
+                    <h4 class="footer-heading">Contact Info</h4>
+                    <ul class="list-unstyled footer-links">
+                        <li><i class="fas fa-map-marker-alt me-2"></i> Thamel, Kathmandu, Nepal</li>
+                        <li><i class="fas fa-phone me-2"></i> +977 1 1234567</li>
+                        <li><i class="fas fa-envelope me-2"></i> info@visitnepal.com</li>
+                        <li><i class="fab fa-whatsapp me-2"></i> +977 9801234567</li>
+                    </ul>
+                </div>
+                
+                <div class="col-lg-3 col-md-6 mb-4">
+                    <h4 class="footer-heading">Foodie Updates</h4>
+                    <p>Subscribe for food tour updates and cooking class schedules.</p>
+                    <div class="input-group mb-3">
+                        <input type="email" class="form-control" placeholder="Your email address" aria-label="Email">
+                        <button class="btn btn-nepal" type="button" id="cuisine-subscribe">Subscribe</button>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="copyright">
+                <p>&copy; 2023 Visit Nepal. All rights reserved. | <a href="#" class="text-white">Privacy Policy</a> | <a href="#" class="text-white">Terms of Service</a></p>
+                <p class="mt-2"><i class="fas fa-heart text-danger"></i> Made with love for Nepal tourism</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Bootstrap JS Bundle with Popper -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <!-- Cuisine JavaScript -->
+    <script>
+        // Gallery modal functionality
+        const galleryModal = document.getElementById('galleryModal');
+        if(galleryModal) {
+            galleryModal.addEventListener('show.bs.modal', function(event) {
+                const button = event.relatedTarget;
+                const imageSrc = button.getAttribute('data-image');
+                const caption = button.getAttribute('data-caption');
+                
+                const modalImage = document.getElementById('modalImage');
+                const modalCaption = document.getElementById('modalCaption');
+                
+                modalImage.src = imageSrc;
+                modalCaption.textContent = caption;
+            });
+        }
+        
+        // Subscribe button functionality
+        const subscribeBtn = document.getElementById('cuisine-subscribe');
+        if(subscribeBtn) {
+            subscribeBtn.addEventListener('click', function() {
+                const emailInput = this.previousElementSibling;
+                const email = emailInput.value;
+                
+                if(email && email.includes('@')) {
+                    alert(`Thank you for subscribing to food updates with ${email}!`);
+                    emailInput.value = '';
+                } else {
+                    alert('Please enter a valid email address.');
+                }
+            });
+        }
+        
+        // Smooth scrolling for navigation
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                
+                const targetId = this.getAttribute('href');
+                if(targetId === '#') return;
+                
+                const targetElement = document.querySelector(targetId);
+                if(targetElement) {
+                    window.scrollTo({
+                        top: targetElement.offsetTop - 80,
+                        behavior: 'smooth'
+                    });
+                    
+                    // Close mobile navbar if open
+                    const navbarToggler = document.querySelector('.navbar-toggler');
+                    const navbarCollapse = document.querySelector('.navbar-collapse');
+                    if(navbarCollapse && navbarCollapse.classList.contains('show')) {
+                        navbarToggler.click();
+                    }
+                }
+            });
+        });
+    </script>
+</body>
+</html>

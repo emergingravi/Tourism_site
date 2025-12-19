@@ -1,0 +1,1446 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Book Your Nepal Adventure | Visit Nepal</title>
+    
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet">
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Roboto:wght@300;400;500&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Main CSS -->
+    <link rel="stylesheet" href="styles.css">
+    
+    <!-- Booking CSS -->
+    <style>
+        .booking-hero {
+            background: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)), 
+                        url('https://images.unsplash.com/photo-1544735716-392fe2489ffa?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80');
+            background-size: cover;
+            background-position: center;
+            color: white;
+            padding: 180px 0 100px;
+            margin-top: 76px;
+            text-align: center;
+        }
+        
+        .booking-hero h1 {
+            font-size: 3.5rem;
+            font-weight: 700;
+            margin-bottom: 1.5rem;
+            text-shadow: 2px 2px 8px rgba(0, 0, 0, 0.5);
+        }
+        
+        .booking-form-container {
+            background-color: white;
+            border-radius: 15px;
+            padding: 2.5rem;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.1);
+            margin-top: -50px;
+            position: relative;
+            z-index: 10;
+        }
+        
+        .form-step {
+            display: none;
+        }
+        
+        .form-step.active {
+            display: block;
+            animation: fadeIn 0.5s ease;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        
+        .step-indicator {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 3rem;
+            position: relative;
+        }
+        
+        .step-indicator:before {
+            content: '';
+            position: absolute;
+            top: 15px;
+            left: 0;
+            right: 0;
+            height: 2px;
+            background-color: #e5e7eb;
+            z-index: 1;
+        }
+        
+        .step {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            position: relative;
+            z-index: 2;
+        }
+        
+        .step-circle {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background-color: #e5e7eb;
+            color: #6b7280;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 600;
+            margin-bottom: 10px;
+            border: 3px solid white;
+        }
+        
+        .step.active .step-circle {
+            background-color: #003893;
+            color: white;
+        }
+        
+        .step.completed .step-circle {
+            background-color: #10b981;
+            color: white;
+        }
+        
+        .step-label {
+            font-size: 0.9rem;
+            color: #6b7280;
+            font-weight: 500;
+        }
+        
+        .step.active .step-label {
+            color: #003893;
+            font-weight: 600;
+        }
+        
+        .form-section-title {
+            color: #003893;
+            margin-bottom: 1.5rem;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #f0f0f0;
+        }
+        
+        .form-control, .form-select {
+            height: 50px;
+            border-radius: 8px;
+            border: 1px solid #ddd;
+            padding-left: 15px;
+            font-size: 1rem;
+        }
+        
+        .form-control:focus, .form-select:focus {
+            border-color: #003893;
+            box-shadow: 0 0 0 0.25rem rgba(0, 56, 147, 0.25);
+        }
+        
+        textarea.form-control {
+            height: auto;
+            min-height: 120px;
+            resize: vertical;
+        }
+        
+        .booking-summary {
+            background-color: #f8fafc;
+            border-radius: 10px;
+            padding: 1.5rem;
+            border-left: 4px solid #DC143C;
+        }
+        
+        .summary-item {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 0.75rem;
+            padding-bottom: 0.75rem;
+            border-bottom: 1px dashed #e5e7eb;
+        }
+        
+        .summary-item:last-child {
+            border-bottom: none;
+            margin-bottom: 0;
+            padding-bottom: 0;
+        }
+        
+        .summary-total {
+            font-size: 1.2rem;
+            font-weight: 600;
+            color: #DC143C;
+        }
+        
+        .form-navigation {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 2rem;
+            padding-top: 2rem;
+            border-top: 1px solid #e5e7eb;
+        }
+        
+        .booking-confirmation {
+            text-align: center;
+            padding: 3rem 1rem;
+        }
+        
+        .confirmation-icon {
+            font-size: 5rem;
+            color: #10b981;
+            margin-bottom: 1.5rem;
+        }
+        
+        .confirmation-number {
+            background-color: #f0f9ff;
+            color: #0369a1;
+            padding: 10px 20px;
+            border-radius: 50px;
+            font-weight: 600;
+            display: inline-block;
+            margin: 1.5rem 0;
+        }
+        
+        .package-option-card {
+            border: 2px solid #e5e7eb;
+            border-radius: 10px;
+            padding: 1.5rem;
+            margin-bottom: 1rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .package-option-card:hover {
+            border-color: #003893;
+            transform: translateY(-3px);
+        }
+        
+        .package-option-card.selected {
+            border-color: #003893;
+            background-color: #f0f7ff;
+        }
+        
+        .package-option-card h5 {
+            color: #003893;
+            margin-bottom: 0.5rem;
+        }
+        
+        .package-price {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: #DC143C;
+            margin-top: 1rem;
+        }
+        
+        .date-selection .form-control {
+            cursor: pointer;
+        }
+        
+        .calendar-icon {
+            position: absolute;
+            right: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #6b7280;
+            pointer-events: none;
+        }
+        
+        /* Custom package details */
+        #customPackageDetails {
+            display: none;
+            margin-top: 1rem;
+        }
+        
+        .custom-note {
+            background-color: #fff3cd;
+            border: 1px solid #ffecb5;
+            border-radius: 8px;
+            padding: 1rem;
+            margin-top: 1rem;
+            font-size: 0.9rem;
+            color: #856404;
+        }
+        
+        .custom-note i {
+            color: #dc3545;
+        }
+        
+        /* Loading button */
+        .btn-loading {
+            position: relative;
+            color: transparent !important;
+        }
+        
+        .btn-loading:after {
+            content: '';
+            position: absolute;
+            left: 50%;
+            top: 50%;
+            width: 20px;
+            height: 20px;
+            border: 2px solid white;
+            border-radius: 50%;
+            border-top-color: transparent;
+            animation: spin 0.8s linear infinite;
+            transform: translate(-50%, -50%);
+        }
+        .form-range{
+            background-color: #a7b6c7;
+            border-radius: 40px;
+            padding: 10px;
+        }
+        
+        @keyframes spin {
+            to { transform: translate(-50%, -50%) rotate(360deg); }
+        }
+        
+        /* Required field indicator */
+        .required::after {
+            content: " *";
+            color: #DC143C;
+        }
+        
+        /* Additional traveler fields */
+        .additional-traveler {
+            border: 1px solid #dee2e6;
+            border-radius: 8px;
+            padding: 1rem;
+            margin-bottom: 1rem;
+            background-color: #f8f9fa;
+        }
+        
+        @media (max-width: 768px) {
+            .booking-hero {
+                padding: 150px 0 80px;
+            }
+            
+            .booking-hero h1 {
+                font-size: 2.3rem;
+            }
+            
+            .booking-form-container {
+                padding: 1.5rem;
+                margin-top: -30px;
+            }
+            
+            .step-indicator {
+                margin-bottom: 2rem;
+            }
+            
+            .step-label {
+                font-size: 0.8rem;
+            }
+        }
+        
+        @media (max-width: 576px) {
+            .booking-hero h1 {
+                font-size: 1.8rem;
+            }
+            
+            .step-circle {
+                width: 35px;
+                height: 35px;
+                font-size: 0.9rem;
+            }
+            
+            .form-navigation {
+                flex-direction: column;
+                gap: 1rem;
+            }
+            
+            .form-navigation .btn {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-light bg-white shadow-sm fixed-top">
+        <div class="container">
+            <a class="navbar-brand fw-bold fs-3" href="index.html">
+                <span style="color: #003893;">Visit</span><span style="color: #DC143C;">Nepal</span>
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="index.html">Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="trekking.html">Trekking</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="index.html#attractions">Attractions</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="index.html#culture">Culture</a>
+                    </li>
+                    <li class="nav-item ms-lg-2">
+                        <a class="btn btn-nepal" href="booking.html">Book Your Trip</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Booking Hero -->
+    <section class="booking-hero">
+        <div class="container">
+            <h1>Book Your Nepal Adventure</h1>
+            <p class="lead">Fill out the form below to start planning your unforgettable journey to the Himalayas</p>
+        </div>
+    </section>
+
+    <!-- Booking Form -->
+    <section class="py-5">
+        <div class="container">
+            <div class="booking-form-container">
+                <!-- Step Indicator -->
+                <div class="step-indicator">
+                    <div class="step active" id="step1-indicator">
+                        <div class="step-circle">1</div>
+                        <div class="step-label">Package</div>
+                    </div>
+                    <div class="step" id="step2-indicator">
+                        <div class="step-circle">2</div>
+                        <div class="step-label">Details</div>
+                    </div>
+                    <div class="step" id="step3-indicator">
+                        <div class="step-circle">3</div>
+                        <div class="step-label">Travelers</div>
+                    </div>
+                    <div class="step" id="step4-indicator">
+                        <div class="step-circle">4</div>
+                        <div class="step-label">Review</div>
+                    </div>
+                </div>
+                
+                <!-- Multi-Step Form -->
+                <form id="bookingForm" method="POST">
+                    <!-- Email configuration -->
+                    <input type="hidden" name="_to" value="ravisah7374@gmail.com">
+                    <input type="hidden" name="_subject" value="New Nepal Tour Booking Request">
+                    <input type="hidden" name="_replyto" id="replyToEmail" value="">
+                    <input type="hidden" name="_cc" value="">
+                    <input type="hidden" name="_bcc" value="">
+                    
+                    <!-- Step 1: Package Selection -->
+                    <div class="form-step active" id="step1">
+                        <h3 class="form-section-title">Choose Your Adventure</h3>
+                        <p class="mb-4">Select your preferred Nepal travel package or create a custom itinerary</p>
+                        
+                        <div class="row">
+                            <div class="col-md-6 mb-4">
+                                <div class="package-option-card" data-package="everest">
+                                    <input type="radio" class="form-check-input" name="package" id="everest" value="Everest Base Camp Trek" hidden>
+                                    <h5>Everest Base Camp Trek</h5>
+                                    <p class="text-muted mb-2">14-day trek to the foot of the world's highest mountain</p>
+                                    <div class="d-flex justify-content-between align-items-center">
+                                        <span class="badge bg-primary">Elite Trekking</span>
+                                        <span class="package-price">$1,299</span>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="col-md-6 mb-4">
+                                <div class="package-option-card" data-package="annapurna">
+                                    <input type="radio" class="form-check-input" name="package" id="annapurna" value="Annapurna Circuit Trek" hidden>
+                                    <h5>Annapurna Circuit</h5>
+                                    <p class="text-muted mb-2">18-day diverse trek crossing Thorong La Pass</p>
+                                    <div class="d-flex justify-content-between align-items-center">
+                                        <span class="badge bg-primary">Elite Trekking</span>
+                                        <span class="package-price">$1,499</span>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="col-md-6 mb-4">
+                                <div class="package-option-card" data-package="pokhara">
+                                    <input type="radio" class="form-check-input" name="package" id="pokhara" value="Pokhara Adventure Package" hidden>
+                                    <h5>Pokhara Adventure</h5>
+                                    <p class="text-muted mb-2">3 days of paragliding, boating, and mountain views</p>
+                                    <div class="d-flex justify-content-between align-items-center">
+                                        <span class="badge bg-success">Adventure Sports</span>
+                                        <span class="package-price">$299</span>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="col-md-6 mb-4">
+                                <div class="package-option-card" data-package="chitwan">
+                                    <input type="radio" class="form-check-input" name="package" id="chitwan" value="Chitwan Wildlife Safari" hidden>
+                                    <h5>Chitwan Safari</h5>
+                                    <p class="text-muted mb-2">4-day jungle safari with elephant rides</p>
+                                    <div class="d-flex justify-content-between align-items-center">
+                                        <span class="badge bg-warning">Wildlife</span>
+                                        <span class="package-price">$499</span>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="col-md-6 mb-4">
+                                <div class="package-option-card" data-package="cultural">
+                                    <input type="radio" class="form-check-input" name="package" id="cultural" value="Kathmandu Cultural Tour" hidden>
+                                    <h5>Cultural Tour</h5>
+                                    <p class="text-muted mb-2">7-day exploration of UNESCO heritage sites</p>
+                                    <div class="d-flex justify-content-between align-items-center">
+                                        <span class="badge bg-info">Cultural</span>
+                                        <span class="package-price">$599</span>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="col-md-6 mb-4">
+                                <div class="package-option-card" data-package="custom">
+                                    <input type="radio" class="form-check-input" name="package" id="custom" value="Custom Package" hidden>
+                                    <h5>Custom Package</h5>
+                                    <p class="text-muted mb-2">Design your own itinerary with our experts</p>
+                                    <div class="d-flex justify-content-between align-items-center">
+                                        <span class="badge bg-secondary">Custom</span>
+                                        <span class="package-price">Contact for Price</span>
+                                    </div>
+                                    <div class="custom-note">
+                                        <i class="fas fa-info-circle me-2"></i>
+                                        <strong>Note:</strong> Price will be determined after discussing your requirements. Our team will contact you with a customized quote.
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div id="customPackageDetails">
+                            <div class="mt-3 p-3 border rounded bg-light">
+                                <h6>Custom Package Details</h6>
+                                <p class="small text-muted">Tell us about your dream trip for a custom quote</p>
+                                <textarea class="form-control" id="customPackageDescription" name="customPackageDescription" rows="3" placeholder="Describe your ideal Nepal itinerary, including destinations, activities, duration, and special requirements..."></textarea>
+                                <div class="mt-2">
+                                    <label class="form-label small">Approximate Budget Range:</label>
+                                    <input type="range" class="form-range" id="customBudgetRange" min="500" max="10000" step="500" value="3000">
+                                    <div class="d-flex justify-content-between">
+                                        <span class="small">$500</span>
+                                        <span class="small fw-bold" id="customBudgetValue">$3,000</span>
+                                        <span class="small">$10,000+</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="form-navigation">
+                            <button type="button" class="btn btn-outline-nepal" disabled>Previous</button>
+                            <button type="button" class="btn btn-nepal next-step" data-next="step2">Next: Trip Details</button>
+                        </div>
+                    </div>
+                    
+                    <!-- Step 2: Trip Details -->
+                    <div class="form-step" id="step2">
+                        <h3 class="form-section-title">Trip Details</h3>
+                        <p class="mb-4">Tell us about your travel preferences and dates</p>
+                        
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label for="tripType" class="form-label required">Trip Type</label>
+                                <select class="form-select" id="tripType" name="tripType" required>
+                                    <option value="" selected disabled>Select Trip Type</option>
+                                    <option value="Trekking">Trekking</option>
+                                    <option value="Cultural Tour">Cultural Tour</option>
+                                    <option value="Wildlife Safari">Wildlife Safari</option>
+                                    <option value="Adventure Sports">Adventure Sports</option>
+                                    <option value="Pilgrimage">Pilgrimage</option>
+                                    <option value="Family Vacation">Family Vacation</option>
+                                    <option value="Honeymoon">Honeymoon</option>
+                                    <option value="Photography Tour">Photography Tour</option>
+                                    <option value="Volunteer/Charity">Volunteer/Charity</option>
+                                    <option value="Corporate/Group">Corporate/Group</option>
+                                </select>
+                            </div>
+                            
+                            <div class="col-md-6 mb-3">
+                                <label for="destination" class="form-label required">Destination</label>
+                                <select class="form-select" id="destination" name="destination" required>
+                                    <option value="" selected disabled>Choose Destination</option>
+                                    <optgroup label="Everest Region Treks">
+                                        <option value="Everest Base Camp">Everest Base Camp</option>
+                                        <option value="Gokyo Lakes">Gokyo Lakes</option>
+                                        <option value="Pikey Peak">Pikey Peak</option>
+                                    </optgroup>
+                                    <optgroup label="Annapurna Region Treks">
+                                        <option value="Annapurna Circuit">Annapurna Circuit</option>
+                                        <option value="Poon Hill (Ghorepani)">Poon Hill (Ghorepani)</option>
+                                        <option value="Mardi Himal">Mardi Himal</option>
+                                        <option value="Australian Camp">Australian Camp</option>
+                                        <option value="Tilicho Lake (4929m)">Tilicho Lake (4929m)</option>
+                                    </optgroup>
+                                    <optgroup label="Other Treks">
+                                        <option value="Manaslu Circuit">Manaslu Circuit</option>
+                                        <option value="Upper Mustang">Upper Mustang</option>
+                                        <option value="Nagarkot & Dhulikhel">Nagarkot & Dhulikhel</option>
+                                        <option value="Gosaikund Lake (4380m)">Gosaikund Lake (4380m)</option>
+                                        <option value="Panch Pokhari (4100m)">Panch Pokhari (4100m)</option>
+                                        <option value="Shey Phoksundo Lake">Shey Phoksundo Lake</option>
+                                        <option value="Rara Lake">Rara Lake</option>
+                                    </optgroup>
+                                    <optgroup label="Wildlife & National Parks">
+                                        <option value="Chitwan National Park">Chitwan National Park</option>
+                                        <option value="Bardiya National Park">Bardiya National Park</option>
+                                        <option value="Koshi Tappu Wildlife Reserve">Koshi Tappu Wildlife Reserve</option>
+                                        <option value="Khaptad National Park">Khaptad National Park</option>
+                                    </optgroup>
+                                    <optgroup label="Adventure & Cities">
+                                        <option value="Pokhara">Pokhara</option>
+                                        <option value="Bhote Koshi River">Bhote Koshi River</option>
+                                        <option value="Trishuli River">Trishuli River</option>
+                                        <option value="The Last Resort">The Last Resort</option>
+                                        <option value="Kathmandu Valley">Kathmandu Valley</option>
+                                        <option value="Lumbini">Lumbini</option>
+                                        <option value="Langtang Region">Langtang Region</option>
+                                    </optgroup>
+                                    <option value="Multiple Destinations">Multiple Destinations</option>
+                                    <option value="Custom Itinerary">Custom Itinerary</option>
+                                </select>
+                            </div>
+                        </div>
+                        
+                        <div class="row">
+                            <div class="col-md-6 mb-3 position-relative">
+                                <label for="startDate" class="form-label required">Preferred Start Date</label>
+                                <input type="date" class="form-control" id="startDate" name="startDate" required>
+                                <i class="fas fa-calendar-alt calendar-icon"></i>
+                                <small class="form-text text-muted">Please allow at least 2 weeks for planning</small>
+                            </div>
+                            
+                            <div class="col-md-6 mb-3">
+                                <label for="duration" class="form-label required">Duration</label>
+                                <select class="form-select" id="duration" name="duration" required>
+                                    <option value="" selected disabled>Select Duration</option>
+                                    <option value="3-5 days">3-5 days</option>
+                                    <option value="5-7 days">5-7 days</option>
+                                    <option value="7-10 days">7-10 days</option>
+                                    <option value="10-14 days">10-14 days</option>
+                                    <option value="14-21 days">14-21 days</option>
+                                    <option value="21+ days">21+ days</option>
+                                </select>
+                            </div>
+                        </div>
+                        
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label for="accommodation" class="form-label">Accommodation Preference</label>
+                                <select class="form-select" id="accommodation" name="accommodation">
+                                    <option value="" selected>Select Preference</option>
+                                    <option value="Budget (Teahouses/Guesthouses)">Budget (Teahouses/Guesthouses)</option>
+                                    <option value="Standard (3-Star Hotels)">Standard (3-Star Hotels)</option>
+                                    <option value="Comfort (4-Star Hotels)">Comfort (4-Star Hotels)</option>
+                                    <option value="Luxury (5-Star Hotels)">Luxury (5-Star Hotels)</option>
+                                    <option value="Boutique/Local Stays">Boutique/Local Stays</option>
+                                    <option value="Mixed (As per itinerary)">Mixed (As per itinerary)</option>
+                                </select>
+                            </div>
+                            
+                            <div class="col-md-6 mb-3">
+                                <label for="groupSize" class="form-label">Group Size</label>
+                                <select class="form-select" id="groupSize" name="groupSize">
+                                    <option value="Solo Traveler" selected>Solo Traveler</option>
+                                    <option value="Couple (2 people)">Couple (2 people)</option>
+                                    <option value="Small Group (3-5 people)">Small Group (3-5 people)</option>
+                                    <option value="Medium Group (6-10 people)">Medium Group (6-10 people)</option>
+                                    <option value="Large Group (11-20 people)">Large Group (11-20 people)</option>
+                                    <option value="Corporate/Institutional">Corporate/Institutional</option>
+                                </select>
+                            </div>
+                        </div>
+                        
+                        <div class="mb-3">
+                            <label for="tripDescription" class="form-label">Specific Activities or Interests</label>
+                            <textarea class="form-control" id="tripDescription" name="tripDescription" rows="3" placeholder="Mention specific activities you're interested in: trekking, wildlife viewing, cultural experiences, photography, adventure sports, etc."></textarea>
+                        </div>
+                        
+                        <div class="form-navigation">
+                            <button type="button" class="btn btn-outline-nepal prev-step" data-prev="step1">Previous</button>
+                            <button type="button" class="btn btn-nepal next-step" data-next="step3">Next: Traveler Info</button>
+                        </div>
+                    </div>
+                    
+                    <!-- Step 3: Traveler Information -->
+                    <div class="form-step" id="step3">
+                        <h3 class="form-section-title">Traveler Information</h3>
+                        <p class="mb-4">Provide details for all travelers (primary contact first)</p>
+                        
+                        <div class="mb-4">
+                            <h5 class="mb-3">Primary Traveler</h5>
+                            <div class="row">
+                                <div class="col-md-6 mb-3">
+                                    <label for="fullName" class="form-label required">Full Name</label>
+                                    <input type="text" class="form-control" id="fullName" name="fullName" required>
+                                </div>
+                                <div class="col-md-6 mb-3">
+                                    <label for="email" class="form-label required">Email Address</label>
+                                    <input type="email" class="form-control" id="email" name="email" required>
+                                </div>
+                            </div>
+                            
+                            <div class="row">
+                                <div class="col-md-6 mb-3">
+                                    <label for="phone" class="form-label required">Phone Number</label>
+                                    <input type="tel" class="form-control" id="phone" name="phone" required>
+                                </div>
+                                <div class="col-md-6 mb-3">
+                                    <label for="country" class="form-label required">Country of Residence</label>
+                                    <input type="text" class="form-control" id="country" name="country" required>
+                                </div>
+                            </div>
+                            
+                            <div class="row">
+                                <div class="col-md-6 mb-3">
+                                    <label for="passport" class="form-label">Passport Number</label>
+                                    <input type="text" class="form-control" id="passport" name="passport">
+                                    <small class="form-text text-muted">Required for trekking permits</small>
+                                </div>
+                                <div class="col-md-6 mb-3">
+                                    <label for="dob" class="form-label">Date of Birth</label>
+                                    <input type="date" class="form-control" id="dob" name="dob">
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="mb-4">
+                            <h5 class="mb-3">Additional Travelers</h5>
+                            <div class="mb-3">
+                                <label for="travelers" class="form-label required">Number of Additional Travelers</label>
+                                <select class="form-select" id="travelers" name="travelers" required>
+                                    <option value="0" selected>0 (Only me)</option>
+                                    <option value="1">1 Additional Traveler</option>
+                                    <option value="2">2 Additional Travelers</option>
+                                    <option value="3">3 Additional Travelers</option>
+                                    <option value="4">4 Additional Travelers</option>
+                                    <option value="5">5+ Additional Travelers</option>
+                                </select>
+                            </div>
+                            <div id="additionalTravelersContainer">
+                                <!-- Additional traveler fields will be added here based on selection -->
+                            </div>
+                        </div>
+                        
+                        <div class="mb-3">
+                            <label for="emergencyContact" class="form-label">Emergency Contact</label>
+                            <div class="row">
+                                <div class="col-md-6 mb-3">
+                                    <input type="text" class="form-control" id="emergencyName" name="emergencyName" placeholder="Name">
+                                </div>
+                                <div class="col-md-6 mb-3">
+                                    <input type="tel" class="form-control" id="emergencyPhone" name="emergencyPhone" placeholder="Phone Number">
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="mb-3">
+                            <label for="specialRequests" class="form-label">Special Requests or Requirements</label>
+                            <textarea class="form-control" id="specialRequests" name="specialRequests" rows="4" placeholder="Dietary restrictions, medical conditions, accessibility needs, allergies, medication requirements, or any other special requests..."></textarea>
+                        </div>
+                        
+                        <div class="mb-3">
+                            <label for="howDidYouHear" class="form-label">How did you hear about us?</label>
+                            <select class="form-select" id="howDidYouHear" name="howDidYouHear">
+                                <option value="" selected>Select an option</option>
+                                <option value="Google Search">Google Search</option>
+                                <option value="Social Media">Social Media</option>
+                                <option value="Friend/Family Recommendation">Friend/Family Recommendation</option>
+                                <option value="Travel Blog/Website">Travel Blog/Website</option>
+                                <option value="Travel Agency">Travel Agency</option>
+                                <option value="Previous Customer">Previous Customer</option>
+                                <option value="Other">Other</option>
+                            </select>
+                        </div>
+                        
+                        <div class="form-navigation">
+                            <button type="button" class="btn btn-outline-nepal prev-step" data-prev="step2">Previous</button>
+                            <button type="button" class="btn btn-nepal next-step" data-next="step4">Next: Review & Submit</button>
+                        </div>
+                    </div>
+                    
+                    <!-- Step 4: Review & Submit -->
+                    <div class="form-step" id="step4">
+                        <h3 class="form-section-title">Review Your Booking</h3>
+                        <p class="mb-4">Please review all information before submitting your booking request</p>
+                        
+                        <div class="row">
+                            <div class="col-lg-8">
+                                <div class="booking-summary mb-4">
+                                    <h5 class="mb-3">Booking Summary</h5>
+                                    <div id="bookingSummary">
+                                        <!-- Summary will be populated by JavaScript -->
+                                    </div>
+                                </div>
+                                
+                                <div class="form-check mb-4">
+                                    <input class="form-check-input" type="checkbox" id="terms" required>
+                                    <label class="form-check-label" for="terms">
+                                        I agree to the <a href="#" class="text-primary">terms and conditions</a> and <a href="#" class="text-primary">privacy policy</a> *
+                                    </label>
+                                </div>
+                                
+                                <div class="form-check mb-4">
+                                    <input class="form-check-input" type="checkbox" id="newsletter">
+                                    <label class="form-check-label" for="newsletter">
+                                        Subscribe to our newsletter for travel tips, special offers, and Nepal travel updates
+                                    </label>
+                                </div>
+                                
+                                <div class="alert alert-info">
+                                    <i class="fas fa-info-circle me-2"></i>
+                                    <strong>Important:</strong> This is a booking request. Our travel experts will contact you within 24 hours to confirm availability and provide a detailed itinerary with exact pricing.
+                                </div>
+                            </div>
+                            
+                            <div class="col-lg-4">
+                                <div class="booking-summary">
+                                    <h5 class="mb-3">Estimated Cost</h5>
+                                    <div class="summary-item">
+                                        <span>Package:</span>
+                                        <span id="summaryPackageName">Not Selected</span>
+                                    </div>
+                                    <div class="summary-item">
+                                        <span>Package Price:</span>
+                                        <span id="summaryPackagePrice">$0</span>
+                                    </div>
+                                    <div class="summary-item">
+                                        <span>Number of Travelers:</span>
+                                        <span id="summaryTravelers">1</span>
+                                    </div>
+                                    <div class="summary-item">
+                                        <span>Estimated Total:</span>
+                                        <span class="summary-total" id="summaryTotal">$0</span>
+                                    </div>
+                                    <div id="customPackageNote" style="display: none;">
+                                        <p class="text-warning mt-2 small">
+                                            <i class="fas fa-exclamation-triangle me-1"></i>
+                                            Custom package pricing will be provided after consultation
+                                        </p>
+                                    </div>
+                                    <p class="text-muted mt-3 small">* Final price may vary based on exact dates, accommodation choices, and any customizations.</p>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="form-navigation">
+                            <button type="button" class="btn btn-outline-nepal prev-step" data-prev="step3">Previous</button>
+                            <button type="button" class="btn btn-nepal" id="submitBooking">Submit Booking Request</button>
+                        </div>
+                    </div>
+                    
+                    <!-- Confirmation Message (Hidden Initially) -->
+                    <div class="form-step" id="confirmation">
+                        <div class="booking-confirmation">
+                            <div class="confirmation-icon">
+                                <i class="fas fa-check-circle"></i>
+                            </div>
+                            <h3>Booking Request Submitted!</h3>
+                            <p class="lead">Thank you for your interest in traveling to Nepal with us.</p>
+                            <p>We have received your booking request and our travel experts will contact you within 24 hours to discuss your itinerary and provide a detailed quote.</p>
+                            <div class="confirmation-number" id="confirmationNumber">
+                                <!-- Confirmation number will be generated -->
+                            </div>
+                            <p class="text-muted">Please keep this confirmation number for reference.</p>
+                            <div class="mt-4">
+                                <a href="index.html" class="btn btn-nepal me-3">Return to Home</a>
+                                <a href="trekking.html" class="btn btn-outline-nepal">Browse More Treks</a>
+                            </div>
+                        </div>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer id="contact">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-4 col-md-6 mb-4">
+                    <h3 class="footer-heading">Visit<span style="color: #DC143C;">Nepal</span></h3>
+                    <p>Your trusted partner for unforgettable Nepal travel experiences. We specialize in creating customized tours that showcase the best of Himalayan beauty and culture.</p>
+                    <div class="social-icons mt-4">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-youtube"></i></a>
+                        <a href="#"><i class="fab fa-tripadvisor"></i></a>
+                    </div>
+                </div>
+                
+                <div class="col-lg-2 col-md-6 mb-4">
+                    <h4 class="footer-heading">Quick Links</h4>
+                    <ul class="list-unstyled footer-links">
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="trekking.html">Trekking</a></li>
+                        <li><a href="index.html#attractions">Attractions</a></li>
+                        <li><a href="index.html#culture">Culture</a></li>
+                        <li><a href="booking.html">Booking</a></li>
+                    </ul>
+                </div>
+                
+                <div class="col-lg-3 col-md-6 mb-4">
+                    <h4 class="footer-heading">Contact Info</h4>
+                    <ul class="list-unstyled footer-links">
+                        <li><i class="fas fa-map-marker-alt me-2"></i> Thamel, Kathmandu, Nepal</li>
+                        <li><i class="fas fa-phone me-2"></i> +977 1 1234567</li>
+                        <li><i class="fas fa-envelope me-2"></i> info@visitnepal.com</li>
+                        <li><i class="fab fa-whatsapp me-2"></i> +977 9801234567</li>
+                    </ul>
+                </div>
+                
+                <div class="col-lg-3 col-md-6 mb-4">
+                    <h4 class="footer-heading">Need Help?</h4>
+                    <p>Our travel experts are available to answer your questions.</p>
+                    <div class="d-grid gap-2">
+                        <a href="tel:+97711234567" class="btn btn-outline-light">
+                            <i class="fas fa-phone me-2"></i>Call Us
+                        </a>
+                        <a href="mailto:info@visitnepal.com" class="btn btn-outline-light">
+                            <i class="fas fa-envelope me-2"></i>Email Us
+                        </a>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="copyright">
+                <p>&copy; 2023 Visit Nepal. All rights reserved. | <a href="#" class="text-white">Privacy Policy</a> | <a href="#" class="text-white">Terms of Service</a></p>
+                <p class="mt-2"><i class="fas fa-heart text-danger"></i> Made with love for Nepal tourism</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Bootstrap JS Bundle with Popper -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <!-- Booking JavaScript -->
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Initialize booking form
+            initializeBookingForm();
+            
+            // Set minimum date to today
+            const today = new Date().toISOString().split('T')[0];
+            document.getElementById('startDate').setAttribute('min', today);
+            document.getElementById('dob').setAttribute('max', today);
+            
+            // Package selection
+            document.querySelectorAll('.package-option-card').forEach(card => {
+                card.addEventListener('click', function() {
+                    // Remove selected class from all cards
+                    document.querySelectorAll('.package-option-card').forEach(c => {
+                        c.classList.remove('selected');
+                    });
+                    
+                    // Add selected class to clicked card
+                    this.classList.add('selected');
+                    
+                    // Update the hidden radio button
+                    const packageId = this.getAttribute('data-package');
+                    document.getElementById(packageId).checked = true;
+                    
+                    // Show/hide custom package details
+                    if (packageId === 'custom') {
+                        document.getElementById('customPackageDetails').style.display = 'block';
+                        document.getElementById('customPackageNote').style.display = 'block';
+                    } else {
+                        document.getElementById('customPackageDetails').style.display = 'none';
+                        document.getElementById('customPackageNote').style.display = 'none';
+                    }
+                    
+                    // Update summary
+                    updateBookingSummary();
+                });
+            });
+            
+            // Update summary when form fields change
+            document.getElementById('travelers').addEventListener('change', updateBookingSummary);
+            document.getElementById('travelers').addEventListener('change', generateAdditionalTravelerFields);
+            document.querySelectorAll('input[name="package"]').forEach(radio => {
+                radio.addEventListener('change', updateBookingSummary);
+            });
+            
+            // Update custom budget range display
+            const budgetRange = document.getElementById('customBudgetRange');
+            const budgetValue = document.getElementById('customBudgetValue');
+            if (budgetRange && budgetValue) {
+                budgetRange.addEventListener('input', function() {
+                    budgetValue.textContent = '$' + parseInt(this.value).toLocaleString();
+                });
+            }
+            
+            // Load saved form data if available
+            loadFormProgress();
+        });
+        
+        // Initialize booking form with multi-step functionality
+        function initializeBookingForm() {
+            // Next step buttons
+            document.querySelectorAll('.next-step').forEach(button => {
+                button.addEventListener('click', function() {
+                    const currentStep = this.closest('.form-step');
+                    const nextStepId = this.getAttribute('data-next');
+                    const nextStep = document.getElementById(nextStepId);
+                    
+                    // Validate current step before proceeding
+                    if(validateStep(currentStep.id)) {
+                        // Update step indicators
+                        updateStepIndicators(currentStep.id, nextStepId);
+                        
+                        // Switch steps
+                        currentStep.classList.remove('active');
+                        nextStep.classList.add('active');
+                        
+                        // Update summary on step 4
+                        if (nextStepId === 'step4') {
+                            updateBookingSummary();
+                        }
+                    }
+                });
+            });
+            
+            // Previous step buttons
+            document.querySelectorAll('.prev-step').forEach(button => {
+                button.addEventListener('click', function() {
+                    const currentStep = this.closest('.form-step');
+                    const prevStepId = this.getAttribute('data-prev');
+                    const prevStep = document.getElementById(prevStepId);
+                    
+                    // Update step indicators
+                    updateStepIndicators(currentStep.id, prevStepId, false);
+                    
+                    // Switch steps
+                    currentStep.classList.remove('active');
+                    prevStep.classList.add('active');
+                });
+            });
+            
+            // Form submission
+            document.getElementById('submitBooking').addEventListener('click', function() {
+                // Validate terms agreement
+                if(!document.getElementById('terms').checked) {
+                    alert('Please agree to the terms and conditions.');
+                    return;
+                }
+                
+                // Validate step 4
+                if(!validateStep('step4')) {
+                    return;
+                }
+                
+                // Set reply-to email
+                const email = document.getElementById('email').value;
+                document.getElementById('replyToEmail').value = email;
+                
+                // Show loading state
+                this.classList.add('btn-loading');
+                this.disabled = true;
+                this.innerHTML = 'Processing...';
+                
+                // Prepare form data for email
+                sendBookingEmail();
+            });
+        }
+        
+        // Send booking email using Formspree or similar service
+        function sendBookingEmail() {
+            // Collect all form data
+            const formData = new FormData();
+            
+            // Package details
+            const selectedPackage = document.querySelector('input[name="package"]:checked');
+            formData.append('Package', selectedPackage ? selectedPackage.value : 'Not Selected');
+            
+            // Trip details
+            formData.append('Trip Type', document.getElementById('tripType').value);
+            formData.append('Destination', document.getElementById('destination').value);
+            formData.append('Start Date', document.getElementById('startDate').value);
+            formData.append('Duration', document.getElementById('duration').value);
+            formData.append('Accommodation', document.getElementById('accommodation').value);
+            formData.append('Group Size', document.getElementById('groupSize').value);
+            formData.append('Trip Description', document.getElementById('tripDescription').value);
+            
+            // Custom package details
+            if (selectedPackage && selectedPackage.id === 'custom') {
+                formData.append('Custom Package Description', document.getElementById('customPackageDescription').value);
+                formData.append('Custom Budget Range', document.getElementById('customBudgetRange').value);
+            }
+            
+            // Traveler information
+            formData.append('Primary Traveler Name', document.getElementById('fullName').value);
+            formData.append('Email', document.getElementById('email').value);
+            formData.append('Phone', document.getElementById('phone').value);
+            formData.append('Country', document.getElementById('country').value);
+            formData.append('Passport', document.getElementById('passport').value);
+            formData.append('Date of Birth', document.getElementById('dob').value);
+            formData.append('Emergency Contact Name', document.getElementById('emergencyName').value);
+            formData.append('Emergency Contact Phone', document.getElementById('emergencyPhone').value);
+            formData.append('Special Requests', document.getElementById('specialRequests').value);
+            formData.append('How Did You Hear About Us', document.getElementById('howDidYouHear').value);
+            formData.append('Number of Additional Travelers', document.getElementById('travelers').value);
+            
+            // Additional travelers
+            const additionalFields = document.querySelectorAll('#additionalTravelersContainer input, #additionalTravelersContainer select');
+            additionalFields.forEach(field => {
+                if (field.name && field.value) {
+                    formData.append(field.name, field.value);
+                }
+            });
+            
+            // Estimated cost
+            formData.append('Estimated Package Price', document.getElementById('summaryPackagePrice').textContent);
+            formData.append('Number of Travelers', document.getElementById('summaryTravelers').textContent);
+            formData.append('Estimated Total', document.getElementById('summaryTotal').textContent);
+            
+            // Using Formspree for email submission
+            // Replace with your Formspree endpoint
+            const formspreeEndpoint = 'https://formspree.io/f/your-form-id-here';
+            
+            // For demo purposes, we'll simulate email sending
+            // In production, replace with actual Formspree/EmailJS/backend integration
+            console.log('Booking data prepared for email:', Object.fromEntries(formData));
+            
+            // Simulate API call delay
+            setTimeout(() => {
+                // Show confirmation
+                const currentStep = document.getElementById('step4');
+                const confirmation = document.getElementById('confirmation');
+                
+                currentStep.classList.remove('active');
+                confirmation.classList.add('active');
+                
+                // Generate confirmation number
+                const confirmationNumber = 'NPL' + Date.now().toString().slice(-8);
+                document.getElementById('confirmationNumber').textContent = 'Confirmation #: ' + confirmationNumber;
+                
+                // Clear form data from local storage
+                localStorage.removeItem('bookingFormData');
+                localStorage.removeItem('bookingCurrentStep');
+                
+                // Reset submit button
+                const submitBtn = document.getElementById('submitBooking');
+                submitBtn.classList.remove('btn-loading');
+                submitBtn.disabled = false;
+                submitBtn.innerHTML = 'Submit Booking Request';
+                
+                // In production, uncomment this to actually send the email:
+                /*
+                fetch(formspreeEndpoint, {
+                    method: 'POST',
+                    body: formData,
+                    headers: {
+                        'Accept': 'application/json'
+                    }
+                })
+                .then(response => {
+                    if (response.ok) {
+                        // Show confirmation as above
+                    } else {
+                        alert('There was an error submitting your booking. Please try again or contact us directly.');
+                        // Reset submit button
+                    }
+                })
+                .catch(error => {
+                    console.error('Error:', error);
+                    alert('There was an error submitting your booking. Please try again or contact us directly.');
+                    // Reset submit button
+                });
+                */
+                
+            }, 1500);
+        }
+        
+        // Validate form step
+        function validateStep(stepId) {
+            const step = document.getElementById(stepId);
+            const requiredFields = step.querySelectorAll('[required]');
+            let isValid = true;
+            
+            // Check package selection for step 1
+            if(stepId === 'step1') {
+                const selectedPackage = document.querySelector('input[name="package"]:checked');
+                if(!selectedPackage) {
+                    alert('Please select a package.');
+                    return false;
+                }
+            }
+            
+            // Check required fields
+            requiredFields.forEach(field => {
+                if(!field.value.trim()) {
+                    field.classList.add('is-invalid');
+                    isValid = false;
+                } else {
+                    field.classList.remove('is-invalid');
+                }
+            });
+            
+            // Email validation
+            const emailField = document.getElementById('email');
+            if(emailField && emailField.value) {
+                const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+                if(!emailPattern.test(emailField.value)) {
+                    emailField.classList.add('is-invalid');
+                    isValid = false;
+                }
+            }
+            
+            // Date validation for start date
+            if(stepId === 'step2') {
+                const startDateField = document.getElementById('startDate');
+                if(startDateField && startDateField.value) {
+                    const selectedDate = new Date(startDateField.value);
+                    const today = new Date();
+                    const minDate = new Date();
+                    minDate.setDate(today.getDate() + 14); // At least 2 weeks in advance
+                    
+                    if (selectedDate < minDate) {
+                        alert('Please select a date at least 2 weeks in advance for proper planning.');
+                        startDateField.classList.add('is-invalid');
+                        isValid = false;
+                    }
+                }
+            }
+            
+            if(!isValid) {
+                alert('Please fill in all required fields correctly.');
+            }
+            
+            return isValid;
+        }
+        
+        // Update step indicators
+        function updateStepIndicators(currentStepId, nextStepId, forward = true) {
+            const currentStepNum = parseInt(currentStepId.replace('step', ''));
+            const nextStepNum = parseInt(nextStepId.replace('step', ''));
+            
+            // Update current step indicator
+            const currentIndicator = document.getElementById(currentStepId + '-indicator');
+            if(forward) {
+                currentIndicator.classList.remove('active');
+                currentIndicator.classList.add('completed');
+            } else {
+                currentIndicator.classList.add('active');
+                currentIndicator.classList.remove('completed');
+            }
+            
+            // Update next step indicator
+            const nextIndicator = document.getElementById(nextStepId + '-indicator');
+            nextIndicator.classList.add('active');
+            nextIndicator.classList.remove('completed');
+            
+            // Save current step to localStorage
+            localStorage.setItem('bookingCurrentStep', nextStepId);
+        }
+        
+        // Generate additional traveler fields
+        function generateAdditionalTravelerFields() {
+            const container = document.getElementById('additionalTravelersContainer');
+            const count = parseInt(document.getElementById('travelers').value);
+            container.innerHTML = '';
+            
+            for (let i = 1; i <= count; i++) {
+                const travelerHTML = `
+                    <div class="additional-traveler">
+                        <h6 class="mb-3">Traveler ${i}</h6>
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label required">Full Name</label>
+                                <input type="text" class="form-control" name="traveler${i}_name" required>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label">Date of Birth</label>
+                                <input type="date" class="form-control" name="traveler${i}_dob" max="${new Date().toISOString().split('T')[0]}">
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label">Passport Number</label>
+                                <input type="text" class="form-control" name="traveler${i}_passport">
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label">Relationship to Primary Traveler</label>
+                                <select class="form-select" name="traveler${i}_relationship">
+                                    <option value="" selected>Select Relationship</option>
+                                    <option value="Spouse">Spouse/Partner</option>
+                                    <option value="Child">Child</option>
+                                    <option value="Friend">Friend</option>
+                                    <option value="Family">Family Member</option>
+                                    <option value="Colleague">Colleague</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+                `;
+                container.insertAdjacentHTML('beforeend', travelerHTML);
+            }
+        }
+        
+        // Update booking summary
+        function updateBookingSummary() {
+            // Get selected package
+            const selectedPackage = document.querySelector('input[name="package"]:checked');
+            if(!selectedPackage) return;
+            
+            // Get package price
+            let packagePrice = 0;
+            let packageName = 'Not Selected';
+            const packageCard = document.querySelector(`[data-package="${selectedPackage.id}"]`);
+            if(packageCard) {
+                packageName = selectedPackage.value;
+                if (selectedPackage.id !== 'custom') {
+                    const priceText = packageCard.querySelector('.package-price').textContent;
+                    packagePrice = parseFloat(priceText.replace('$', '').replace(',', '')) || 0;
+                }
+            }
+            
+            // Get number of travelers
+            const travelersSelect = document.getElementById('travelers');
+            const numTravelers = parseInt(travelersSelect.value) + 1; // +1 for primary traveler
+            
+            // Calculate total (0 for custom packages)
+            const totalPrice = selectedPackage.id === 'custom' ? 0 : packagePrice * numTravelers;
+            
+            // Update summary display
+            document.getElementById('summaryPackageName').textContent = packageName;
+            if (selectedPackage.id === 'custom') {
+                document.getElementById('summaryPackagePrice').textContent = 'Contact for Quote';
+                document.getElementById('summaryTotal').textContent = 'Contact for Quote';
+            } else {
+                document.getElementById('summaryPackagePrice').textContent = '$' + packagePrice.toLocaleString();
+                document.getElementById('summaryTotal').textContent = '$' + totalPrice.toLocaleString();
+            }
+            document.getElementById('summaryTravelers').textContent = numTravelers;
+            
+            // Update booking summary text
+            const summaryContainer = document.getElementById('bookingSummary');
+            const tripType = document.getElementById('tripType').value || 'Not specified';
+            const destination = document.getElementById('destination').value || 'Not specified';
+            const startDate = document.getElementById('startDate').value || 'Not specified';
+            const duration = document.getElementById('duration').value || 'Not specified';
+            const fullName = document.getElementById('fullName').value || 'Not specified';
+            const email = document.getElementById('email').value || 'Not specified';
+            
+            summaryContainer.innerHTML = `
+                <div class="summary-item">
+                    <span>Package:</span>
+                    <span>${packageName}</span>
+                </div>
+                <div class="summary-item">
+                    <span>Trip Type:</span>
+                    <span>${tripType}</span>
+                </div>
+                <div class="summary-item">
+                    <span>Destination:</span>
+                    <span>${destination}</span>
+                </div>
+                <div class="summary-item">
+                    <span>Start Date:</span>
+                    <span>${startDate}</span>
+                </div>
+                <div class="summary-item">
+                    <span>Duration:</span>
+                    <span>${duration}</span>
+                </div>
+                <div class="summary-item">
+                    <span>Primary Traveler:</span>
+                    <span>${fullName}</span>
+                </div>
+                <div class="summary-item">
+                    <span>Contact Email:</span>
+                    <span>${email}</span>
+                </div>
+            `;
+            
+            // Save form progress
+            saveFormProgress();
+        }
+        
+        // Save form progress to localStorage
+        function saveFormProgress() {
+            const formData = {};
+            const formElements = document.querySelectorAll('#bookingForm input, #bookingForm select, #bookingForm textarea');
+            
+            formElements.forEach(element => {
+                if (element.name && (element.type !== 'radio' || element.checked)) {
+                    formData[element.name] = element.value;
+                }
+            });
+            
+            localStorage.setItem('bookingFormData', JSON.stringify(formData));
+        }
+        
+        // Load form progress from localStorage
+        function loadFormProgress() {
+            const savedData = localStorage.getItem('bookingFormData');
+            const currentStep = localStorage.getItem('bookingCurrentStep');
+            
+            if (savedData) {
+                const data = JSON.parse(savedData);
+                
+                // Populate form fields with saved data
+                Object.keys(data).forEach(key => {
+                    const element = document.querySelector(`[name="${key}"]`);
+                    if (element) {
+                        if (element.type === 'radio') {
+                            const radio = document.querySelector(`[name="${key}"][value="${data[key]}"]`);
+                            if (radio) {
+                                radio.checked = true;
+                                // Trigger package selection UI
+                                if (key === 'package') {
+                                    const packageCard = document.querySelector(`[data-package="${radio.id}"]`);
+                                    if (packageCard) {
+                                        packageCard.click();
+                                    }
+                                }
+                            }
+                        } else {
+                            element.value = data[key];
+                        }
+                    }
+                });
+                
+                // Generate additional travelers if saved
+                if (data.travelers) {
+                    generateAdditionalTravelerFields();
+                }
+                
+                // Update summary
+                updateBookingSummary();
+            }
+            
+            if (currentStep && currentStep !== 'step1') {
+                // Navigate to saved step
+                document.querySelectorAll('.form-step').forEach(step => {
+                    step.classList.remove('active');
+                });
+                document.getElementById(currentStep).classList.add('active');
+                
+                // Update step indicators
+                const steps = ['step1', 'step2', 'step3', 'step4'];
+                const currentIndex = steps.indexOf(currentStep);
+                steps.forEach((step, index) => {
+                    const indicator = document.getElementById(step + '-indicator');
+                    if (indicator) {
+                        if (index < currentIndex) {
+                            indicator.classList.remove('active');
+                            indicator.classList.add('completed');
+                        } else if (index === currentIndex) {
+                            indicator.classList.add('active');
+                            indicator.classList.remove('completed');
+                        } else {
+                            indicator.classList.remove('active', 'completed');
+                        }
+                    }
+                });
+            }
+        }
+    </script>
+</body>
+</html>
